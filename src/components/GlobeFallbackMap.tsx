@@ -1,5 +1,5 @@
 /**
- * WebGL 不可用 / 软件渲染 / 首帧空画布时的无缝 2D 兼容地球：
+ * WebGL 不可用 / 上下文丢失 / 首帧空画布时的无缝 2D 兼容地球：
  * 复用 exporters.ts 同一份离线 Equal Earth 海岸线数据（world-coastline TopoJSON），
  * 保留 Warm Ivory 纸感配色、国家圆点着色、点击国家打开右侧详情卡，
  * 以及步骤 ④ 的 H1 / H2 高亮节点与原生曲线弧线；支持悬停提示、拖拽平移、滚轮缩放。

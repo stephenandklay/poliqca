@@ -1,14 +1,14 @@
 /**
  * WebGL 可用性与渲染健康检测：
  * - 无 webgl / webgl2 上下文（无 GPU / 驱动禁用）
- * - 软件渲染器（SwiftShader / llvmpipe / Microsoft Basic Render 等）
+ * - 上下文丢失 / 创建失败
  * - 首帧缓冲未绘制有效像素（着色器编译失败或静默空画布）
- * 任一命中即触发 2D Equal Earth 兼容地图兜底。
+ * 软件渲染器（SwiftShader / llvmpipe 等）仍优先尝试 3D 渲染，
+ * 仅当首帧确实画不出有效像素时才触发 2D Equal Earth 兼容地图兜底。
  */
 
 export type WebGLFallbackReason =
   | 'no-context'
-  | 'software-renderer'
   | 'context-lost'
   | 'blank-first-frame';
 
@@ -16,6 +16,8 @@ export interface WebGLProbeResult {
   supported: boolean;
   reason?: WebGLFallbackReason;
   renderer?: string;
+  /** 是否命中软件渲染器（仅作信息标记，不直接触发降级） */
+  software?: boolean;
 }
 
 const SOFTWARE_RENDERER_PATTERN =
@@ -38,7 +40,7 @@ function getProbeContext(
   return canvas.getContext('experimental-webgl', attrs) as WebGLRenderingContext | null;
 }
 
-/** 探测浏览器是否具备可用的硬件 WebGL 渲染能力（在组件初始化时调用一次） */
+/** 探测浏览器是否具备可用的 WebGL 渲染能力（在组件初始化时调用一次） */
 export function probeWebGLSupport(): WebGLProbeResult {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
     return { supported: false, reason: 'no-context' };
@@ -65,10 +67,8 @@ export function probeWebGLSupport(): WebGLProbeResult {
       renderer = '';
     }
 
-    if (SOFTWARE_RENDERER_PATTERN.test(renderer)) {
-      return { supported: false, reason: 'software-renderer', renderer };
-    }
-    return { supported: true, renderer };
+    const software = SOFTWARE_RENDERER_PATTERN.test(renderer);
+    return { supported: true, renderer, software };
   } catch {
     return { supported: false, reason: 'no-context' };
   }
