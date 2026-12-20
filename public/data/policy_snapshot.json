@@ -1,0 +1,1573 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "global_green_transition_2026",
+  "title_zh": "全球 36 国绿色低碳转型政策组态数据集",
+  "title_en": "Global 36-Country Green Transition Policy QCA Dataset",
+  "generated_at_utc": "2026-12-20T06:37:57Z",
+  "date_window": "2018:2025",
+  "cleaning_method": "MRV (Most Recent non-null Value within 2018-2025; no synthetic imputation)",
+  "sources": [
+    "World Bank Open Data API — World Development Indicators (WDI)",
+    "World Bank Open Data API — Worldwide Governance Indicators (WGI, source=75)",
+    "World Bank Data360 API (WB_WDI, automatic fallback when v2 API is unavailable)",
+    "World Bank Carbon Pricing Dashboard & Official National Climate Portals (link-only)"
+  ],
+  "data_access": {
+    "co2_per_gdp": {
+      "endpoint": "World Bank Data360 API",
+      "code": "WB_WDI_EN_GHG_CO2_RT_GDP_PP_KD",
+      "legacy_code": "EN.ATM.CO2E.PP.GD.KD",
+      "note": "Data360 WDI series WB_WDI_EN_GHG_CO2_RT_GDP_PP_KD (Carbon intensity of GDP, kg CO2e per 2021 PPP $) — the current official WDI series replacing legacy code EN.ATM.CO2E.PP.GD.KD."
+    },
+    "renewable_share": {
+      "endpoint": "World Bank Data360 API",
+      "code": "WB_WDI_EG_FEC_RNEW_ZS",
+      "legacy_code": "EG.FEC.RNEW.ZS"
+    },
+    "rd_gdp": {
+      "endpoint": "World Bank Data360 API",
+      "code": "WB_WDI_GB_XPD_RSDV_GD_ZS",
+      "legacy_code": "GB.XPD.RSDV.GD.ZS"
+    },
+    "gov_effectiveness": {
+      "endpoint": "World Bank Data360 API",
+      "code": "WB_WDI_GOV_WGI_GE_EST",
+      "legacy_code": "GE.EST"
+    },
+    "reg_quality": {
+      "endpoint": "World Bank Data360 API",
+      "code": "WB_WDI_GOV_WGI_RQ_EST",
+      "legacy_code": "RQ.EST"
+    },
+    "gdp_per_capita": {
+      "endpoint": "World Bank Data360 API",
+      "code": "WB_WDI_NY_GDP_PCAP_PP_CD",
+      "legacy_code": "NY.GDP.PCAP.PP.CD"
+    },
+    "manufacturing_gdp": {
+      "endpoint": "World Bank Data360 API",
+      "code": "WB_WDI_NV_IND_MANF_ZS",
+      "legacy_code": "NV.IND.MANF.ZS"
+    }
+  },
+  "variables": [
+    {
+      "id": "carbon_productivity",
+      "name_zh": "国家碳生产率 (Y)",
+      "role": "outcome",
+      "unit": "PPP $ / kg CO2e",
+      "wb_code": "1 / EN.GHG.CO2.RT.GDP.PP.KD (legacy: 1 / EN.ATM.CO2E.PP.GD.KD)"
+    },
+    {
+      "id": "renewable_share",
+      "name_zh": "可再生能源占比 (备选Y)",
+      "role": "outcome_alt",
+      "unit": "%",
+      "wb_code": "EG.FEC.RNEW.ZS"
+    },
+    {
+      "id": "rd_gdp",
+      "name_zh": "研发创新投入 (X1)",
+      "role": "condition",
+      "unit": "% of GDP",
+      "wb_code": "GB.XPD.RSDV.GD.ZS"
+    },
+    {
+      "id": "gov_effectiveness",
+      "name_zh": "政府治理效能 (X2)",
+      "role": "condition",
+      "unit": "WGI (-2.5~+2.5)",
+      "wb_code": "GE.EST (source=75)"
+    },
+    {
+      "id": "reg_quality",
+      "name_zh": "监管政策质量 (X3)",
+      "role": "condition",
+      "unit": "WGI (-2.5~+2.5)",
+      "wb_code": "RQ.EST (source=75)"
+    },
+    {
+      "id": "gdp_per_capita",
+      "name_zh": "经济发展水平 (X4)",
+      "role": "condition",
+      "unit": "PPP $",
+      "wb_code": "NY.GDP.PCAP.PP.CD"
+    },
+    {
+      "id": "carbon_policy_score",
+      "name_zh": "碳定价与气候政策强度 (X5)",
+      "role": "condition",
+      "unit": "0-100 index",
+      "wb_code": "Curated Policy Index"
+    },
+    {
+      "id": "manufacturing_gdp",
+      "name_zh": "制造业占比 (备选X)",
+      "role": "condition_alt",
+      "unit": "% of GDP",
+      "wb_code": "NV.IND.MANF.ZS"
+    }
+  ],
+  "countries": [
+    {
+      "iso3": "SWE",
+      "name_zh": "瑞典",
+      "name_en": "Sweden",
+      "region": "Europe",
+      "coords": [
+        18.06,
+        59.33
+      ],
+      "policy_instrument": "EU ETS + 国家碳税 + 2045 净零气候法",
+      "policies": [
+        {
+          "title": "Sweden Climate Policy Framework (2045 Net-Zero)",
+          "agency": "Government Offices of Sweden",
+          "url": "https://www.government.se/government-policy/swedens-climate-policy-framework/"
+        },
+        {
+          "title": "EU Emissions Trading System (EU ETS)",
+          "agency": "European Commission",
+          "url": "https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets_en"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0571,
+        "renewable_share": 57.9,
+        "rd_gdp": 3.5998,
+        "gov_effectiveness": 1.8174,
+        "reg_quality": 1.5705,
+        "gdp_per_capita": 72528.8893,
+        "manufacturing_gdp": 12.453,
+        "carbon_productivity": 17.5131,
+        "carbon_policy_score": 98
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "DNK",
+      "name_zh": "丹麦",
+      "name_en": "Denmark",
+      "region": "Europe",
+      "coords": [
+        12.57,
+        55.68
+      ],
+      "policy_instrument": "EU ETS + 国家碳税 + 2020 气候法",
+      "policies": [
+        {
+          "title": "Danish Climate Act & Green Tax Reform",
+          "agency": "Ministry of Climate, Energy and Utilities",
+          "url": "https://en.kefm.dk/climate/climate-act"
+        },
+        {
+          "title": "EU Fit for 55 Package",
+          "agency": "European Commission",
+          "url": "https://climate.ec.europa.eu/eu-action/european-green-deal/delivering-european-green-deal_en"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0602,
+        "renewable_share": 39.5,
+        "rd_gdp": 3.0484,
+        "gov_effectiveness": 1.9589,
+        "reg_quality": 1.6959,
+        "gdp_per_capita": 83218.0715,
+        "manufacturing_gdp": 18.7369,
+        "carbon_productivity": 16.6113,
+        "carbon_policy_score": 96
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "NOR",
+      "name_zh": "挪威",
+      "name_en": "Norway",
+      "region": "Europe",
+      "coords": [
+        10.75,
+        59.91
+      ],
+      "policy_instrument": "EU ETS 联动 + 高额国家碳税 + 气候变化法",
+      "policies": [
+        {
+          "title": "Norway's Climate Action Plan",
+          "agency": "Norwegian Ministry of Climate and Environment",
+          "url": "https://www.regjeringen.no/en/topics/climate-and-environment/climate/id1307/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0757,
+        "renewable_share": 61.4,
+        "rd_gdp": 1.8514,
+        "gov_effectiveness": 1.8398,
+        "reg_quality": 1.5855,
+        "gdp_per_capita": 104043.6664,
+        "manufacturing_gdp": 6.1153,
+        "carbon_productivity": 13.21,
+        "carbon_policy_score": 95
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "FIN",
+      "name_zh": "芬兰",
+      "name_en": "Finland",
+      "region": "Europe",
+      "coords": [
+        24.94,
+        60.17
+      ],
+      "policy_instrument": "EU ETS + 国家碳税 + 2035 碳中和气候法",
+      "policies": [
+        {
+          "title": "Finland Climate Act (Carbon Neutral 2035)",
+          "agency": "Ministry of the Environment of Finland",
+          "url": "https://ym.fi/en/climate-act"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.099,
+        "renewable_share": 50.2,
+        "rd_gdp": 3.0938,
+        "gov_effectiveness": 1.9412,
+        "reg_quality": 1.6339,
+        "gdp_per_capita": 65884.4877,
+        "manufacturing_gdp": 14.2407,
+        "carbon_productivity": 10.101,
+        "carbon_policy_score": 94
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "CHE",
+      "name_zh": "瑞士",
+      "name_en": "Switzerland",
+      "region": "Europe",
+      "coords": [
+        7.45,
+        46.95
+      ],
+      "policy_instrument": "瑞士 ETS（与 EU 联动）+ CO2 税 + 气候与创新法",
+      "policies": [
+        {
+          "title": "Swiss CO2 Act & Emissions Trading Scheme",
+          "agency": "Federal Office for the Environment (FOEN)",
+          "url": "https://www.bafu.admin.ch/bafu/en/home/topics/climate.html"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0438,
+        "renewable_share": 27.7,
+        "rd_gdp": 3.2218,
+        "gov_effectiveness": 1.9686,
+        "reg_quality": 1.6835,
+        "gdp_per_capita": 102513.3472,
+        "manufacturing_gdp": 18.9254,
+        "carbon_productivity": 22.8311,
+        "carbon_policy_score": 95
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "DEU",
+      "name_zh": "德国",
+      "name_en": "Germany",
+      "region": "Europe",
+      "coords": [
+        13.4,
+        52.52
+      ],
+      "policy_instrument": "EU ETS + 国家燃料 ETS (nEHS) + EEG 可再生能源法",
+      "policies": [
+        {
+          "title": "Federal Climate Change Act & Energiewende",
+          "agency": "BMWK Germany",
+          "url": "https://www.bmwk.de/Navigation/EN/Topic/topic.html?cl2Categories_LeadTopic=energy"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.1108,
+        "renewable_share": 17.6,
+        "rd_gdp": 3.1539,
+        "gov_effectiveness": 1.4897,
+        "reg_quality": 1.216,
+        "gdp_per_capita": 75406.6888,
+        "manufacturing_gdp": 17.6132,
+        "carbon_productivity": 9.0253,
+        "carbon_policy_score": 92
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "FRA",
+      "name_zh": "法国",
+      "name_en": "France",
+      "region": "Europe",
+      "coords": [
+        2.35,
+        48.86
+      ],
+      "policy_instrument": "EU ETS + 国家碳税 + 气候与韧性法案",
+      "policies": [
+        {
+          "title": "National Low-Carbon Strategy (SNBC)",
+          "agency": "Ministry of Ecological Transition",
+          "url": "https://www.ecologie.gouv.fr/en"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0731,
+        "renewable_share": 16.2,
+        "rd_gdp": 2.1783,
+        "gov_effectiveness": 1.2114,
+        "reg_quality": 0.9887,
+        "gdp_per_capita": 63975.3536,
+        "manufacturing_gdp": 9.4862,
+        "carbon_productivity": 13.6799,
+        "carbon_policy_score": 90
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "GBR",
+      "name_zh": "英国",
+      "name_en": "United Kingdom",
+      "region": "Europe",
+      "coords": [
+        -0.13,
+        51.51
+      ],
+      "policy_instrument": "UK ETS + 碳价下限 (CPS) + 2050 净零气候法",
+      "policies": [
+        {
+          "title": "UK Emissions Trading Scheme & Net Zero Strategy",
+          "agency": "GOV.UK DESNZ",
+          "url": "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.079,
+        "renewable_share": 12.2,
+        "rd_gdp": 2.6761,
+        "gov_effectiveness": 1.2331,
+        "reg_quality": 1.4606,
+        "gdp_per_capita": 64606.4955,
+        "manufacturing_gdp": 7.6776,
+        "carbon_productivity": 12.6582,
+        "carbon_policy_score": 92
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "NLD",
+      "name_zh": "荷兰",
+      "name_en": "Netherlands",
+      "region": "Europe",
+      "coords": [
+        4.9,
+        52.37
+      ],
+      "policy_instrument": "EU ETS + 工业碳税 + 国家气候法案",
+      "policies": [
+        {
+          "title": "Netherlands Climate Policy & Climate Act",
+          "agency": "Government of the Netherlands",
+          "url": "https://www.government.nl/topics/climate-change/climate-policy"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0937,
+        "renewable_share": 12.2,
+        "rd_gdp": 2.2672,
+        "gov_effectiveness": 1.7402,
+        "reg_quality": 1.4373,
+        "gdp_per_capita": 87320.1477,
+        "manufacturing_gdp": 10.0817,
+        "carbon_productivity": 10.6724,
+        "carbon_policy_score": 90
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "IRL",
+      "name_zh": "爱尔兰",
+      "name_en": "Ireland",
+      "region": "Europe",
+      "coords": [
+        -6.26,
+        53.35
+      ],
+      "policy_instrument": "EU ETS + 阶梯国家碳税 + 气候行动法",
+      "policies": [
+        {
+          "title": "Ireland Climate Action Plan",
+          "agency": "Government of Ireland",
+          "url": "https://www.gov.ie/en/campaigns/2f87c-climate-action-plan/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0508,
+        "renewable_share": 12.7,
+        "rd_gdp": 1.5883,
+        "gov_effectiveness": 1.6306,
+        "reg_quality": 1.6174,
+        "gdp_per_capita": 155089.4131,
+        "manufacturing_gdp": 33.9251,
+        "carbon_productivity": 19.685,
+        "carbon_policy_score": 88
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "ESP",
+      "name_zh": "西班牙",
+      "name_en": "Spain",
+      "region": "Europe",
+      "coords": [
+        -3.7,
+        40.42
+      ],
+      "policy_instrument": "EU ETS + 气候变化与能源转型法 (LCCTE)",
+      "policies": [
+        {
+          "title": "Spain Climate Change and Energy Transition Act",
+          "agency": "MITECO Spain",
+          "url": "https://www.miteco.gob.es/en/cambio-climatico/temas/mitigacion-politicas-y-medidas.html"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.093,
+        "renewable_share": 19.0,
+        "rd_gdp": 1.4936,
+        "gov_effectiveness": 1.1302,
+        "reg_quality": 0.4193,
+        "gdp_per_capita": 59867.6945,
+        "manufacturing_gdp": 10.5966,
+        "carbon_productivity": 10.7527,
+        "carbon_policy_score": 84
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "ITA",
+      "name_zh": "意大利",
+      "name_en": "Italy",
+      "region": "Europe",
+      "coords": [
+        12.5,
+        41.9
+      ],
+      "policy_instrument": "EU ETS + 国家综合能源与气候计划 (PNIEC)",
+      "policies": [
+        {
+          "title": "Italy Integrated National Energy and Climate Plan",
+          "agency": "MASE Italy",
+          "url": "https://www.mase.gov.it/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0953,
+        "renewable_share": 17.5,
+        "rd_gdp": 1.3794,
+        "gov_effectiveness": 0.9246,
+        "reg_quality": 0.598,
+        "gdp_per_capita": 62802.5108,
+        "manufacturing_gdp": 15.0016,
+        "carbon_productivity": 10.4932,
+        "carbon_policy_score": 80
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "POL",
+      "name_zh": "波兰",
+      "name_en": "Poland",
+      "region": "Europe",
+      "coords": [
+        21.01,
+        52.23
+      ],
+      "policy_instrument": "EU ETS + 象征性国家碳税 + 2040 能源政策",
+      "policies": [
+        {
+          "title": "Energy Policy of Poland until 2040 (PEP2040)",
+          "agency": "Ministry of Climate and Environment",
+          "url": "https://www.gov.pl/web/climate"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.1672,
+        "renewable_share": 15.2,
+        "rd_gdp": 1.5553,
+        "gov_effectiveness": 0.7963,
+        "reg_quality": 0.7887,
+        "gdp_per_capita": 54262.404,
+        "manufacturing_gdp": 15.0457,
+        "carbon_productivity": 5.9809,
+        "carbon_policy_score": 74
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "AUT",
+      "name_zh": "奥地利",
+      "name_en": "Austria",
+      "region": "Europe",
+      "coords": [
+        16.37,
+        48.21
+      ],
+      "policy_instrument": "EU ETS + 国家碳定价机制 + 2040 气候中和目标",
+      "policies": [
+        {
+          "title": "Austria National Carbon Pricing & Climate Strategy",
+          "agency": "BMK Austria",
+          "url": "https://www.bmk.gv.at/en/topics/climate-environment.html"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0991,
+        "renewable_share": 36.0,
+        "rd_gdp": 3.2552,
+        "gov_effectiveness": 1.5436,
+        "reg_quality": 1.0671,
+        "gdp_per_capita": 76777.5422,
+        "manufacturing_gdp": 15.2272,
+        "carbon_productivity": 10.0908,
+        "carbon_policy_score": 88
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "BEL",
+      "name_zh": "比利时",
+      "name_en": "Belgium",
+      "region": "Europe",
+      "coords": [
+        4.35,
+        50.85
+      ],
+      "policy_instrument": "EU ETS + 联邦与大区国家能源气候计划",
+      "policies": [
+        {
+          "title": "Belgium National Energy and Climate Plan",
+          "agency": "FPS Public Health & Environment",
+          "url": "https://climat.be/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.1154,
+        "renewable_share": 11.7,
+        "rd_gdp": 3.2723,
+        "gov_effectiveness": 1.3177,
+        "reg_quality": 1.2106,
+        "gdp_per_capita": 74675.6077,
+        "manufacturing_gdp": 11.1712,
+        "carbon_productivity": 8.6655,
+        "carbon_policy_score": 82
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "PRT",
+      "name_zh": "葡萄牙",
+      "name_en": "Portugal",
+      "region": "Europe",
+      "coords": [
+        -9.14,
+        38.72
+      ],
+      "policy_instrument": "EU ETS + 国家碳税 + 2050 碳中和路线图",
+      "policies": [
+        {
+          "title": "Portugal Roadmap for Carbon Neutrality 2050",
+          "agency": "Portuguese Environment Agency",
+          "url": "https://apambiente.pt/en"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0787,
+        "renewable_share": 32.3,
+        "rd_gdp": 1.6949,
+        "gov_effectiveness": 1.0219,
+        "reg_quality": 0.5608,
+        "gdp_per_capita": 53145.7317,
+        "manufacturing_gdp": 11.2963,
+        "carbon_productivity": 12.7065,
+        "carbon_policy_score": 87
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "CHN",
+      "name_zh": "中国",
+      "name_en": "China",
+      "region": "Asia-Pacific",
+      "coords": [
+        116.4,
+        39.9
+      ],
+      "policy_instrument": "全国碳排放权交易市场 (ETS) +「双碳」1+N 政策体系",
+      "policies": [
+        {
+          "title": "中国碳达峰碳中和「1+N」政策体系与全国碳市场",
+          "agency": "生态环境部",
+          "url": "https://www.mee.gov.cn/ywgz/ydqhbh/"
+        },
+        {
+          "title": "World Bank Carbon Pricing Dashboard — China",
+          "agency": "World Bank",
+          "url": "https://carbonpricingdashboard.worldbank.org/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.3907,
+        "renewable_share": 15.2,
+        "rd_gdp": 2.5773,
+        "gov_effectiveness": 0.6238,
+        "reg_quality": -0.1108,
+        "gdp_per_capita": 29333.3311,
+        "manufacturing_gdp": 24.7344,
+        "carbon_productivity": 2.5595,
+        "carbon_policy_score": 78
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "JPN",
+      "name_zh": "日本",
+      "name_en": "Japan",
+      "region": "Asia-Pacific",
+      "coords": [
+        139.69,
+        35.69
+      ],
+      "policy_instrument": "全球变暖对策税 + GX 绿色转型战略与碳信用体系",
+      "policies": [
+        {
+          "title": "Japan Green Transformation (GX) Basic Policy",
+          "agency": "METI Japan",
+          "url": "https://www.meti.go.jp/english/policy/energy_environment/global_warming/index.html"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.1652,
+        "renewable_share": 8.8,
+        "rd_gdp": 3.4413,
+        "gov_effectiveness": 2.0412,
+        "reg_quality": 1.2213,
+        "gdp_per_capita": 55421.8798,
+        "manufacturing_gdp": 18.8174,
+        "carbon_productivity": 6.0533,
+        "carbon_policy_score": 80
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2024,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "KOR",
+      "name_zh": "韩国",
+      "name_en": "South Korea",
+      "region": "Asia-Pacific",
+      "coords": [
+        126.98,
+        37.57
+      ],
+      "policy_instrument": "韩国全国碳市场 (K-ETS) + 碳中和绿色增长基本法",
+      "policies": [
+        {
+          "title": "Framework Act on Carbon Neutrality and Green Growth",
+          "agency": "Ministry of Environment, Korea",
+          "url": "https://eng.me.go.kr/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.2063,
+        "renewable_share": 3.6,
+        "rd_gdp": 4.9435,
+        "gov_effectiveness": 1.5029,
+        "reg_quality": 1.0028,
+        "gdp_per_capita": 63124.9152,
+        "manufacturing_gdp": 27.4263,
+        "carbon_productivity": 4.8473,
+        "carbon_policy_score": 84
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "SGP",
+      "name_zh": "新加坡",
+      "name_en": "Singapore",
+      "region": "Asia-Pacific",
+      "coords": [
+        103.82,
+        1.35
+      ],
+      "policy_instrument": "国家阶梯碳税 + 2030 绿色发展蓝图",
+      "policies": [
+        {
+          "title": "Singapore Carbon Tax & Green Plan 2030",
+          "agency": "National Climate Change Secretariat (NCCS)",
+          "url": "https://www.nccs.gov.sg/singapores-climate-action/mitigation-efforts/carbontax/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0725,
+        "renewable_share": 1.1,
+        "rd_gdp": 1.8082,
+        "gov_effectiveness": 2.0921,
+        "reg_quality": 2.1128,
+        "gdp_per_capita": 163353.9903,
+        "manufacturing_gdp": 17.4296,
+        "carbon_productivity": 13.7931,
+        "carbon_policy_score": 86
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2022,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "AUS",
+      "name_zh": "澳大利亚",
+      "name_en": "Australia",
+      "region": "Asia-Pacific",
+      "coords": [
+        149.13,
+        -35.28
+      ],
+      "policy_instrument": "保障机制 (Safeguard Mechanism) + 2022 气候变化法",
+      "policies": [
+        {
+          "title": "Australia Climate Change Act & Safeguard Mechanism",
+          "agency": "DCCEEW Australia",
+          "url": "https://www.dcceew.gov.au/climate-change/emissions-reduction"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.2338,
+        "renewable_share": 12.3,
+        "rd_gdp": 1.8578,
+        "gov_effectiveness": 1.7512,
+        "reg_quality": 1.669,
+        "gdp_per_capita": 71934.4034,
+        "manufacturing_gdp": 5.3171,
+        "carbon_productivity": 4.2772,
+        "carbon_policy_score": 76
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2021,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "NZL",
+      "name_zh": "新西兰",
+      "name_en": "New Zealand",
+      "region": "Asia-Pacific",
+      "coords": [
+        174.78,
+        -41.29
+      ],
+      "policy_instrument": "新西兰全国碳市场 (NZ ETS) + 零碳修正案",
+      "policies": [
+        {
+          "title": "New Zealand Emissions Trading Scheme (NZ ETS)",
+          "agency": "Ministry for the Environment",
+          "url": "https://environment.govt.nz/what-government-is-doing/areas-of-work/climate-change/ets/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.1245,
+        "renewable_share": 28.9,
+        "rd_gdp": 1.5485,
+        "gov_effectiveness": 1.8728,
+        "reg_quality": 1.8537,
+        "gdp_per_capita": 57350.3628,
+        "manufacturing_gdp": 8.2669,
+        "carbon_productivity": 8.0321,
+        "carbon_policy_score": 88
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2023,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "IND",
+      "name_zh": "印度",
+      "name_en": "India",
+      "region": "Asia-Pacific",
+      "coords": [
+        77.21,
+        28.61
+      ],
+      "policy_instrument": "能源节约修正案碳信用机制 (CCTS) + 国家绿氢任务",
+      "policies": [
+        {
+          "title": "India National Climate Policy & Carbon Credit Trading Scheme",
+          "agency": "Ministry of Environment, Forest and Climate Change",
+          "url": "https://moef.gov.in/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.2308,
+        "renewable_share": 34.9,
+        "rd_gdp": 0.6456,
+        "gov_effectiveness": 0.5021,
+        "reg_quality": -0.1696,
+        "gdp_per_capita": 11747.916,
+        "manufacturing_gdp": 13.4711,
+        "carbon_productivity": 4.3328,
+        "carbon_policy_score": 56
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2020,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "IDN",
+      "name_zh": "印度尼西亚",
+      "name_en": "Indonesia",
+      "region": "Asia-Pacific",
+      "coords": [
+        106.85,
+        -6.21
+      ],
+      "policy_instrument": "电力行业碳交易试点 + 2060 净零路线图",
+      "policies": [
+        {
+          "title": "Indonesia Enhanced NDC & Carbon Economic Value",
+          "agency": "Ministry of Energy and Mineral Resources",
+          "url": "https://www.esdm.go.id/en"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.198,
+        "renewable_share": 20.2,
+        "rd_gdp": 0.2807,
+        "gov_effectiveness": 0.255,
+        "reg_quality": 0.1063,
+        "gdp_per_capita": 17659.7921,
+        "manufacturing_gdp": 19.0651,
+        "carbon_productivity": 5.0505,
+        "carbon_policy_score": 58
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2020,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "VNM",
+      "name_zh": "越南",
+      "name_en": "Vietnam",
+      "region": "Asia-Pacific",
+      "coords": [
+        105.85,
+        21.03
+      ],
+      "policy_instrument": "环境保护法碳市场规划 + 第八版国家电力规划 (PDP8)",
+      "policies": [
+        {
+          "title": "Vietnam National Strategy on Climate Change to 2050",
+          "agency": "UNFCCC / MONRE",
+          "url": "https://unfccc.int/NDCREG"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.2963,
+        "renewable_share": 24.2,
+        "rd_gdp": 0.4146,
+        "gov_effectiveness": 0.1762,
+        "reg_quality": -0.1402,
+        "gdp_per_capita": 18088.4916,
+        "manufacturing_gdp": 24.528,
+        "carbon_productivity": 3.375,
+        "carbon_policy_score": 50
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "USA",
+      "name_zh": "美国",
+      "name_en": "United States",
+      "region": "Americas",
+      "coords": [
+        -77.04,
+        38.91
+      ],
+      "policy_instrument": "通胀削减法案 (IRA) 绿色税收抵免 + 加州/RGGI 区域碳市场",
+      "policies": [
+        {
+          "title": "Inflation Reduction Act Clean Energy Provisions",
+          "agency": "U.S. Department of Energy",
+          "url": "https://www.energy.gov/lpo/inflation-reduction-act-2022"
+        },
+        {
+          "title": "EPA Climate Change Regulatory Actions",
+          "agency": "U.S. EPA",
+          "url": "https://www.epa.gov/climate-change"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.18,
+        "renewable_share": 10.9,
+        "rd_gdp": 3.4472,
+        "gov_effectiveness": 1.191,
+        "reg_quality": 1.006,
+        "gdp_per_capita": 90026.5163,
+        "manufacturing_gdp": 10.525,
+        "carbon_productivity": 5.5556,
+        "carbon_policy_score": 72
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2021,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "CAN",
+      "name_zh": "加拿大",
+      "name_en": "Canada",
+      "region": "Americas",
+      "coords": [
+        -75.7,
+        45.42
+      ],
+      "policy_instrument": "联邦碳定价基准 (OBPS + 燃料税) + 净零问责法",
+      "policies": [
+        {
+          "title": "Canada Carbon Pollution Pricing Systems",
+          "agency": "Environment and Climate Change Canada",
+          "url": "https://www.canada.ca/en/environment-climate-change/services/climate-change/pricing-pollution-how-it-will-work.html"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.2435,
+        "renewable_share": 23.8,
+        "rd_gdp": 1.7908,
+        "gov_effectiveness": 1.7571,
+        "reg_quality": 1.4406,
+        "gdp_per_capita": 66745.8249,
+        "manufacturing_gdp": 9.3245,
+        "carbon_productivity": 4.1068,
+        "carbon_policy_score": 89
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2024,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2022,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "BRA",
+      "name_zh": "巴西",
+      "name_en": "Brazil",
+      "region": "Americas",
+      "coords": [
+        -47.88,
+        -15.79
+      ],
+      "policy_instrument": "国家气候变化政策 + 巴西碳市场法案 (SBCE) + 生物燃料/水电政策",
+      "policies": [
+        {
+          "title": "Brazil Ecological Transformation Plan & NDC",
+          "agency": "UNFCCC / Ministry of Environment",
+          "url": "https://unfccc.int/NDCREG"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.118,
+        "renewable_share": 46.5,
+        "rd_gdp": 1.1938,
+        "gov_effectiveness": -0.0356,
+        "reg_quality": -0.4419,
+        "gdp_per_capita": 23433.2898,
+        "manufacturing_gdp": 11.7723,
+        "carbon_productivity": 8.4746,
+        "carbon_policy_score": 68
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "MEX",
+      "name_zh": "墨西哥",
+      "name_en": "Mexico",
+      "region": "Americas",
+      "coords": [
+        -99.13,
+        19.43
+      ],
+      "policy_instrument": "联邦碳税 + 墨西哥碳交易试点 (Mexico ETS)",
+      "policies": [
+        {
+          "title": "Mexico General Law on Climate Change & Carbon Tax",
+          "agency": "World Bank Carbon Pricing Dashboard",
+          "url": "https://carbonpricingdashboard.worldbank.org/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.1656,
+        "renewable_share": 13.0,
+        "rd_gdp": 0.2537,
+        "gov_effectiveness": -0.1807,
+        "reg_quality": -0.2337,
+        "gdp_per_capita": 25868.4788,
+        "manufacturing_gdp": 19.9757,
+        "carbon_productivity": 6.0386,
+        "carbon_policy_score": 64
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2024,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "CHL",
+      "name_zh": "智利",
+      "name_en": "Chile",
+      "region": "Americas",
+      "coords": [
+        -70.65,
+        -33.45
+      ],
+      "policy_instrument": "国家碳税 + 气候变化框架法 + 绿氢与退煤战略",
+      "policies": [
+        {
+          "title": "Chile Framework Law on Climate Change",
+          "agency": "Ministry of the Environment of Chile",
+          "url": "https://mma.gob.cl/cambio-climatico/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.1301,
+        "renewable_share": 24.2,
+        "rd_gdp": 0.3921,
+        "gov_effectiveness": 1.0425,
+        "reg_quality": 0.6359,
+        "gdp_per_capita": 37774.0879,
+        "manufacturing_gdp": 8.9535,
+        "carbon_productivity": 7.6864,
+        "carbon_policy_score": 80
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2022,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "URY",
+      "name_zh": "乌拉圭",
+      "name_en": "Uruguay",
+      "region": "Americas",
+      "coords": [
+        -56.16,
+        -34.9
+      ],
+      "policy_instrument": "CO2 燃料碳税 + 国家能源政策（>90% 可再生电力）",
+      "policies": [
+        {
+          "title": "Uruguay Carbon Tax & Long-Term Climate Strategy",
+          "agency": "World Bank Carbon Pricing Dashboard",
+          "url": "https://carbonpricingdashboard.worldbank.org/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0799,
+        "renewable_share": 57.8,
+        "rd_gdp": 0.702,
+        "gov_effectiveness": 0.8625,
+        "reg_quality": 0.5522,
+        "gdp_per_capita": 38314.8861,
+        "manufacturing_gdp": 9.9574,
+        "carbon_productivity": 12.5156,
+        "carbon_policy_score": 82
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "COL",
+      "name_zh": "哥伦比亚",
+      "name_en": "Colombia",
+      "region": "Americas",
+      "coords": [
+        -74.07,
+        4.71
+      ],
+      "policy_instrument": "国家碳税 + 气候行动法 (Law 2169)",
+      "policies": [
+        {
+          "title": "Colombia Climate Action Law & Carbon Tax",
+          "agency": "World Bank Carbon Pricing Dashboard",
+          "url": "https://carbonpricingdashboard.worldbank.org/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.0973,
+        "renewable_share": 29.7,
+        "rd_gdp": 0.2894,
+        "gov_effectiveness": -0.0935,
+        "reg_quality": -0.1974,
+        "gdp_per_capita": 22640.4225,
+        "manufacturing_gdp": 9.8953,
+        "carbon_productivity": 10.2775,
+        "carbon_policy_score": 72
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2020,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "ZAF",
+      "name_zh": "南非",
+      "name_en": "South Africa",
+      "region": "Africa & Middle East",
+      "coords": [
+        28.19,
+        -25.75
+      ],
+      "policy_instrument": "南非国家碳税法案 + 公正能源转型伙伴关系 (JETP)",
+      "policies": [
+        {
+          "title": "South Africa Carbon Tax Act & Climate Change Act",
+          "agency": "DFFE South Africa",
+          "url": "https://www.dffe.gov.za/"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.5057,
+        "renewable_share": 9.7,
+        "rd_gdp": 0.6148,
+        "gov_effectiveness": -0.023,
+        "reg_quality": -0.0682,
+        "gdp_per_capita": 15905.6794,
+        "manufacturing_gdp": 12.2545,
+        "carbon_productivity": 1.9775,
+        "carbon_policy_score": 66
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2022,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "MAR",
+      "name_zh": "摩洛哥",
+      "name_en": "Morocco",
+      "region": "Africa & Middle East",
+      "coords": [
+        -6.84,
+        34.02
+      ],
+      "policy_instrument": "国家可再生能源战略（2030 年 52% 装机目标）",
+      "policies": [
+        {
+          "title": "Morocco National Energy Strategy & NDC",
+          "agency": "UNFCCC NDC Registry",
+          "url": "https://unfccc.int/NDCREG"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.1977,
+        "renewable_share": 10.9,
+        "rd_gdp": null,
+        "gov_effectiveness": 0.1765,
+        "reg_quality": -0.0179,
+        "gdp_per_capita": 11111.708,
+        "manufacturing_gdp": 14.9319,
+        "carbon_productivity": 5.0582,
+        "carbon_policy_score": 58
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": null,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "ARE",
+      "name_zh": "阿联酋",
+      "name_en": "United Arab Emirates",
+      "region": "Africa & Middle East",
+      "coords": [
+        54.37,
+        24.45
+      ],
+      "policy_instrument": "2050 净零战略 + 清洁能源与核电扩张计划",
+      "policies": [
+        {
+          "title": "UAE Net Zero 2050 Strategic Initiative",
+          "agency": "UAE Government Portal",
+          "url": "https://u.ae/en/information-and-services/environment-and-energy/climate-change"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.2619,
+        "renewable_share": 1.0,
+        "rd_gdp": 1.4947,
+        "gov_effectiveness": 1.1286,
+        "reg_quality": 1.1743,
+        "gdp_per_capita": 79343.7793,
+        "manufacturing_gdp": 9.3737,
+        "carbon_productivity": 3.8183,
+        "carbon_policy_score": 60
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2021,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2024,
+        "manufacturing_gdp": 2024,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    },
+    {
+      "iso3": "TUR",
+      "name_zh": "土耳其",
+      "name_en": "Turkiye",
+      "region": "Africa & Middle East",
+      "coords": [
+        32.86,
+        39.93
+      ],
+      "policy_instrument": "2053 净零目标 + 国家 ETS 立法推进",
+      "policies": [
+        {
+          "title": "Turkiye 2053 Net Zero Target & Climate Strategy",
+          "agency": "UNFCCC NDC Registry",
+          "url": "https://unfccc.int/NDCREG"
+        }
+      ],
+      "metrics": {
+        "co2_per_gdp": 0.1488,
+        "renewable_share": 12.0,
+        "rd_gdp": 1.4222,
+        "gov_effectiveness": 0.0289,
+        "reg_quality": -0.1719,
+        "gdp_per_capita": 45288.475,
+        "manufacturing_gdp": 16.8425,
+        "carbon_productivity": 6.7204,
+        "carbon_policy_score": 54
+      },
+      "metric_years": {
+        "co2_per_gdp": 2024,
+        "renewable_share": 2021,
+        "rd_gdp": 2023,
+        "gov_effectiveness": 2025,
+        "reg_quality": 2025,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2024,
+        "carbon_productivity": 2024,
+        "carbon_policy_score": 2025
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# 日志
+*.log
+
+# 环境变量与本地配置（绝不提交密钥）
+.env
+.env.*
+*.local
+
+# 临时校验、录制视频与提交素材
+.tmp-verify/
+demo_*.mp4
+*.mp4
+*.webm
+*.mp3
+submission_assets/
+review_package.zip
+
+# 个人参赛会话记录（仅保留在本地）
+SESSION_IDS.md
+
+# Python 与系统缓存
+__pycache__/
+*.pyc
+.DS_Store

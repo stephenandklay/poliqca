@@ -1,0 +1,311 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: #1e242b;
+  background: radial-gradient(circle at 50% 45%, #faf8f3 0%, #f4f1e9 55%, #efece4 100%);
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+}
+
+/* 等宽数字：所有指标、年份、经纬度、缺失统计 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* 暖白纸卡材质：不使用任何 backdrop-filter，避免 WebGL 合成开销 */
+.glass-panel {
+  background-color: rgba(253, 251, 247, 0.95);
+  border: 1px solid #e4dfd3;
+  box-shadow: 0 8px 30px rgba(30, 36, 43, 0.06);
+}
+
+/* 细滚动条 */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 110, 122, 0.3) transparent;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(100, 110, 122, 0.26);
+  border-radius: 9999px;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 110, 122, 0.42);
+}
+
+/* 动效 */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease both;
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.4s ease-in-out infinite;
+}
+
+/* COBE 可点击国家定位标签（CSS Anchor Positioning） */
+.globe-label-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.globe-label {
+  display: inline-flex;
+  position: absolute;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  border: 1px solid rgba(228, 223, 211, 0.95);
+  background: rgba(253, 251, 247, 0.94);
+  color: #1e242b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(30, 36, 43, 0.07);
+  transform: translate(-50%, calc(-100% - 10px));
+  opacity: 0;
+  pointer-events: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  will-change: left, top;
+}
+
+.globe-label-name {
+  display: none;
+  margin-left: 2px;
+}
+
+.globe-label[data-selected='true'] .globe-label-name,
+.globe-label[data-hovered='true'] .globe-label-name {
+  display: inline;
+}
+
+.globe-label:hover {
+  border-color: #2b5b84;
+  background: #fdfbf7;
+  color: #2b5b84;
+  z-index: 3;
+}
+
+.globe-label[data-selected='true'] {
+  border-color: #2b5b84;
+  background: #2b5b84;
+  color: #fdfbf7;
+  z-index: 4;
+}
+
+.globe-tip {
+  min-width: 196px;
+  max-width: 248px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(253, 251, 247, 0.98);
+  border: 1px solid #e4dfd3;
+  box-shadow: 0 14px 34px rgba(30, 36, 43, 0.12);
+  color: #1e242b;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.globe-tip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.globe-tip-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e242b;
+}
+
+.globe-tip-code {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #646e7a;
+  font-variant-numeric: tabular-nums;
+}
+
+.globe-tip-metric {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #646e7a;
+}
+
+.globe-tip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.globe-tip-foot {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.globe-tip-value {
+  font-size: 18px;
+  font-weight: 650;
+  color: #1e242b;
+  font-variant-numeric: tabular-nums;
+}
+
+.globe-tip-year {
+  font-size: 12px;
+  color: #646e7a;
+  font-variant-numeric: tabular-nums;
+}
+
+.globe-tip-missing {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c47335;
+  border: 1px solid rgba(196, 115, 53, 0.42);
+  background: rgba(196, 115, 53, 0.1);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.globe-tip-note {
+  font-size: 12px;
+  color: #646e7a;
+}
+
+.globe-tip-membership {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid #eae5da;
+  font-size: 12px;
+  color: #1b6b56;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 2D 兼容地图：步骤 ④ 路径弧线生长动画 */
+@keyframes fallbackArcGrow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.globe-fallback-arc {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: fallbackArcGrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

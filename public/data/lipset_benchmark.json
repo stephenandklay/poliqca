@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "lipset_europe_18",
+  "title_zh": "Lipset 欧洲 18 国民主化数据集（算法校验集）",
+  "title_en": "Lipset's Indicators for the Survival of Democracy (18 European Countries)",
+  "description": "经典 QCA 教材基准数据集：用于校准、必要条件、真值表与布尔最小化算法的精度核验。原始数值取自 R QCA 包数据集 LR（Lipset 1959；Ragin 2009），未做任何修改。",
+  "source": {
+    "primary": "Lipset, S. M. (1959). Some Social Requisites of Democracy: Economic Development and Political Legitimacy. American Political Science Review, 53(1), 69-105.",
+    "dataset_reference": "R package QCA (cran/QCA) — dataset LR (raw Lipset data, 18 cases × 6 variables)",
+    "calibration_reference": "Ragin, C. (2009) in Rihoux & Ragin (eds.), Configurational Comparative Methods; QCA package man/Lipset.Rd crisp thresholds."
+  },
+  "outcome": "SURV",
+  "conditions": ["DEV", "URB", "LIT", "IND", "STB"],
+  "variable_meta": {
+    "DEV": {
+      "name_zh": "经济发展水平",
+      "name_en": "Level of development (GDP per capita, USD)",
+      "unit": "USD",
+      "crisp_threshold": 550,
+      "crisp_rule": "1 if x >= 550 else 0"
+    },
+    "URB": {
+      "name_zh": "城市化水平",
+      "name_en": "Level of urbanization (% in towns >= 20,000)",
+      "unit": "%",
+      "crisp_threshold": 50,
+      "crisp_rule": "1 if x >= 50 else 0"
+    },
+    "LIT": {
+      "name_zh": "识字率",
+      "name_en": "Level of literacy",
+      "unit": "%",
+      "crisp_threshold": 75,
+      "crisp_rule": "1 if x >= 75 else 0"
+    },
+    "IND": {
+      "name_zh": "工业化水平",
+      "name_en": "Level of industrialization (% industrial labour force)",
+      "unit": "%",
+      "crisp_threshold": 30,
+      "crisp_rule": "1 if x >= 30 else 0"
+    },
+    "STB": {
+      "name_zh": "政府稳定性（反向：内阁数越少越稳定）",
+      "name_en": "Government stability (number of cabinets; reverse calibrated)",
+      "unit": "cabinets",
+      "crisp_threshold": 10,
+      "crisp_rule": "1 if x < 10 else 0",
+      "direction": "negative"
+    },
+    "SURV": {
+      "name_zh": "民主存续",
+      "name_en": "Survival of democracy during the inter-war period",
+      "crisp_rule": "1 if raw > 0 else 0"
+    }
+  },
+  "cases": [
+    {
+      "id": "AU", "iso2": "AU", "name_zh": "奥地利", "name_en": "Austria",
+      "raw": { "DEV": 720, "URB": 33.4, "LIT": 98, "IND": 33.4, "STB": 10, "SURV": -9 },
+      "crisp": { "DEV": 1, "URB": 0, "LIT": 1, "IND": 1, "STB": 0, "SURV": 0 }
+    },
+    {
+      "id": "BE", "iso2": "BE", "name_zh": "比利时", "name_en": "Belgium",
+      "raw": { "DEV": 1098, "URB": 60.5, "LIT": 94.4, "IND": 48.9, "STB": 4, "SURV": 10 },
+      "crisp": { "DEV": 1, "URB": 1, "LIT": 1, "IND": 1, "STB": 1, "SURV": 1 }
+    },
+    {
+      "id": "CZ", "iso2": "CZ", "name_zh": "捷克斯洛伐克", "name_en": "Czechoslovakia",
+      "raw": { "DEV": 586, "URB": 69, "LIT": 95.9, "IND": 37.4, "STB": 6, "SURV": 7 },
+      "crisp": { "DEV": 1, "URB": 1, "LIT": 1, "IND": 1, "STB": 1, "SURV": 1 }
+    },
+    {
+      "id": "EE", "iso2": "EE", "name_zh": "爱沙尼亚", "name_en": "Estonia",
+      "raw": { "DEV": 468, "URB": 28.5, "LIT": 95, "IND": 14, "STB": 6, "SURV": -6 },
+      "crisp": { "DEV": 0, "URB": 0, "LIT": 1, "IND": 0, "STB": 1, "SURV": 0 }
+    },
+    {
+      "id": "FI", "iso2": "FI", "name_zh": "芬兰", "name_en": "Finland",
+      "raw": { "DEV": 590, "URB": 22, "LIT": 99.1, "IND": 22, "STB": 9, "SURV": 4 },
+      "crisp": { "DEV": 1, "URB": 0, "LIT": 1, "IND": 0, "STB": 1, "SURV": 1 }
+    },
+    {
+      "id": "FR", "iso2": "FR", "name_zh": "法国", "name_en": "France",
+      "raw": { "DEV": 983, "URB": 21.2, "LIT": 96.2, "IND": 34.8, "STB": 5, "SURV": 10 },
+      "crisp": { "DEV": 1, "URB": 0, "LIT": 1, "IND": 1, "STB": 1, "SURV": 1 }
+    },
+    {
+      "id": "DE", "iso2": "DE", "name_zh": "德国", "name_en": "Germany",
+      "raw": { "DEV": 795, "URB": 56.5, "LIT": 98, "IND": 40.4, "STB": 11, "SURV": -9 },
+      "crisp": { "DEV": 1, "URB": 1, "LIT": 1, "IND": 1, "STB": 0, "SURV": 0 }
+    },
+    {
+      "id": "GR", "iso2": "GR", "name_zh": "希腊", "name_en": "Greece",
+      "raw": { "DEV": 390, "URB": 31.1, "LIT": 59.2, "IND": 28.1, "STB": 10, "SURV": -8 },
+      "crisp": { "DEV": 0, "URB": 0, "LIT": 0, "IND": 0, "STB": 0, "SURV": 0 }
+    },
+    {
+      "id": "HU", "iso2": "HU", "name_zh": "匈牙利", "name_en": "Hungary",
+      "raw": { "DEV": 424, "URB": 36.3, "LIT": 85, "IND": 21.6, "STB": 13, "SURV": -1 },
+      "crisp": { "DEV": 0, "URB": 0, "LIT": 1, "IND": 0, "STB": 0, "SURV": 0 }
+    },
+    {
+      "id": "IE", "iso2": "IE", "name_zh": "爱尔兰", "name_en": "Ireland",
+      "raw": { "DEV": 662, "URB": 25, "LIT": 95, "IND": 14.5, "STB": 5, "SURV": 8 },
+      "crisp": { "DEV": 1, "URB": 0, "LIT": 1, "IND": 0, "STB": 1, "SURV": 1 }
+    },
+    {
+      "id": "IT", "iso2": "IT", "name_zh": "意大利", "name_en": "Italy",
+      "raw": { "DEV": 517, "URB": 31.4, "LIT": 72.1, "IND": 29.6, "STB": 9, "SURV": -9 },
+      "crisp": { "DEV": 0, "URB": 0, "LIT": 0, "IND": 0, "STB": 1, "SURV": 0 }
+    },
+    {
+      "id": "NL", "iso2": "NL", "name_zh": "荷兰", "name_en": "Netherlands",
+      "raw": { "DEV": 1008, "URB": 78.8, "LIT": 99.9, "IND": 39.3, "STB": 2, "SURV": 10 },
+      "crisp": { "DEV": 1, "URB": 1, "LIT": 1, "IND": 1, "STB": 1, "SURV": 1 }
+    },
+    {
+      "id": "PL", "iso2": "PL", "name_zh": "波兰", "name_en": "Poland",
+      "raw": { "DEV": 350, "URB": 37, "LIT": 76.9, "IND": 11.2, "STB": 21, "SURV": -6 },
+      "crisp": { "DEV": 0, "URB": 0, "LIT": 1, "IND": 0, "STB": 0, "SURV": 0 }
+    },
+    {
+      "id": "PT", "iso2": "PT", "name_zh": "葡萄牙", "name_en": "Portugal",
+      "raw": { "DEV": 320, "URB": 15.3, "LIT": 38, "IND": 23.1, "STB": 19, "SURV": -9 },
+      "crisp": { "DEV": 0, "URB": 0, "LIT": 0, "IND": 0, "STB": 0, "SURV": 0 }
+    },
+    {
+      "id": "RO", "iso2": "RO", "name_zh": "罗马尼亚", "name_en": "Romania",
+      "raw": { "DEV": 331, "URB": 21.9, "LIT": 61.8, "IND": 12.2, "STB": 7, "SURV": -4 },
+      "crisp": { "DEV": 0, "URB": 0, "LIT": 0, "IND": 0, "STB": 1, "SURV": 0 }
+    },
+    {
+      "id": "ES", "iso2": "ES", "name_zh": "西班牙", "name_en": "Spain",
+      "raw": { "DEV": 367, "URB": 43, "LIT": 55.6, "IND": 25.5, "STB": 12, "SURV": -8 },
+      "crisp": { "DEV": 0, "URB": 0, "LIT": 0, "IND": 0, "STB": 0, "SURV": 0 }
+    },
+    {
+      "id": "SE", "iso2": "SE", "name_zh": "瑞典", "name_en": "Sweden",
+      "raw": { "DEV": 897, "URB": 34, "LIT": 99.9, "IND": 32.3, "STB": 6, "SURV": 10 },
+      "crisp": { "DEV": 1, "URB": 0, "LIT": 1, "IND": 1, "STB": 1, "SURV": 1 }
+    },
+    {
+      "id": "UK", "iso2": "GB", "name_zh": "英国", "name_en": "United Kingdom",
+      "raw": { "DEV": 1038, "URB": 74, "LIT": 99.9, "IND": 49.9, "STB": 4, "SURV": 10 },
+      "crisp": { "DEV": 1, "URB": 1, "LIT": 1, "IND": 1, "STB": 1, "SURV": 1 }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+name: Update World Bank policy snapshot
+
+# 每日 UTC 23:00（北京时间 07:00）自动刷新离线数据快照，也支持在 Actions 页面手动触发。
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-policy-snapshot
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    name: Refresh public/data/policy_snapshot.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r pipeline/requirements.txt
+
+      - name: Fetch World Bank WDI/WGI indicators and rebuild snapshot
+        run: python pipeline/fetch_worldbank.py
+
+      - name: Validate refreshed snapshot
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("public/data/policy_snapshot.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          countries = data.get("countries", [])
+          assert len(countries) >= 30, f"unexpected country count: {len(countries)}"
+          assert all("metrics" in c and "policies" in c for c in countries), "malformed country record"
+          print(f"snapshot ok: {len(countries)} countries, generated_at={data.get('generated_at_utc')}")
+          PY
+
+      - name: Commit and push if snapshot changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- public/data/policy_snapshot.json; then
+            echo "No snapshot changes detected."
+          else
+            git add public/data/policy_snapshot.json
+            git commit -m "chore(data): daily refresh of policy_snapshot.json"
+            git push
+          fi
