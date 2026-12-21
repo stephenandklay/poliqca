@@ -3,7 +3,7 @@
   "dataset_id": "global_green_transition_2026",
   "title_zh": "全球 36 国绿色低碳转型政策组态数据集",
   "title_en": "Global 36-Country Green Transition Policy QCA Dataset",
-  "generated_at_utc": "2026-12-20T06:37:57Z",
+  "generated_at_utc": "2026-12-21T01:56:44Z",
   "date_window": "2018:2025",
   "cleaning_method": "MRV (Most Recent non-null Value within 2018-2025; no synthetic imputation)",
   "sources": [
@@ -20,14 +20,14 @@
       "note": "Data360 WDI series WB_WDI_EN_GHG_CO2_RT_GDP_PP_KD (Carbon intensity of GDP, kg CO2e per 2021 PPP $) — the current official WDI series replacing legacy code EN.ATM.CO2E.PP.GD.KD."
     },
     "renewable_share": {
-      "endpoint": "World Bank Data360 API",
-      "code": "WB_WDI_EG_FEC_RNEW_ZS",
-      "legacy_code": "EG.FEC.RNEW.ZS"
+      "endpoint": "World Bank v2 API",
+      "code": "EG.FEC.RNEW.ZS",
+      "source": null
     },
     "rd_gdp": {
-      "endpoint": "World Bank Data360 API",
-      "code": "WB_WDI_GB_XPD_RSDV_GD_ZS",
-      "legacy_code": "GB.XPD.RSDV.GD.ZS"
+      "endpoint": "World Bank v2 API",
+      "code": "GB.XPD.RSDV.GD.ZS",
+      "source": null
     },
     "gov_effectiveness": {
       "endpoint": "World Bank Data360 API",
@@ -40,14 +40,14 @@
       "legacy_code": "RQ.EST"
     },
     "gdp_per_capita": {
-      "endpoint": "World Bank Data360 API",
-      "code": "WB_WDI_NY_GDP_PCAP_PP_CD",
-      "legacy_code": "NY.GDP.PCAP.PP.CD"
+      "endpoint": "World Bank v2 API",
+      "code": "NY.GDP.PCAP.PP.CD",
+      "source": null
     },
     "manufacturing_gdp": {
-      "endpoint": "World Bank Data360 API",
-      "code": "WB_WDI_NV_IND_MANF_ZS",
-      "legacy_code": "NV.IND.MANF.ZS"
+      "endpoint": "World Bank v2 API",
+      "code": "NV.IND.MANF.ZS",
+      "source": null
     }
   },
   "variables": [
@@ -134,11 +134,11 @@
       "metrics": {
         "co2_per_gdp": 0.0571,
         "renewable_share": 57.9,
-        "rd_gdp": 3.5998,
+        "rd_gdp": 3.6402,
         "gov_effectiveness": 1.8174,
         "reg_quality": 1.5705,
-        "gdp_per_capita": 72528.8893,
-        "manufacturing_gdp": 12.453,
+        "gdp_per_capita": 73346.529,
+        "manufacturing_gdp": 12.3141,
         "carbon_productivity": 17.5131,
         "carbon_policy_score": 98
       },
@@ -179,11 +179,11 @@
       "metrics": {
         "co2_per_gdp": 0.0602,
         "renewable_share": 39.5,
-        "rd_gdp": 3.0484,
+        "rd_gdp": 3.0668,
         "gov_effectiveness": 1.9589,
         "reg_quality": 1.6959,
-        "gdp_per_capita": 83218.0715,
-        "manufacturing_gdp": 18.7369,
+        "gdp_per_capita": 84733.3086,
+        "manufacturing_gdp": 18.4019,
         "carbon_productivity": 16.6113,
         "carbon_policy_score": 96
       },
@@ -219,7 +219,7 @@
       "metrics": {
         "co2_per_gdp": 0.0757,
         "renewable_share": 61.4,
-        "rd_gdp": 1.8514,
+        "rd_gdp": 1.7805,
         "gov_effectiveness": 1.8398,
         "reg_quality": 1.5855,
         "gdp_per_capita": 104043.6664,
@@ -259,11 +259,11 @@
       "metrics": {
         "co2_per_gdp": 0.099,
         "renewable_share": 50.2,
-        "rd_gdp": 3.0938,
+        "rd_gdp": 3.0913,
         "gov_effectiveness": 1.9412,
         "reg_quality": 1.6339,
-        "gdp_per_capita": 65884.4877,
-        "manufacturing_gdp": 14.2407,
+        "gdp_per_capita": 66192.892,
+        "manufacturing_gdp": 14.1794,
         "carbon_productivity": 10.101,
         "carbon_policy_score": 94
       },
@@ -299,10 +299,10 @@
       "metrics": {
         "co2_per_gdp": 0.0438,
         "renewable_share": 27.7,
-        "rd_gdp": 3.2218,
+        "rd_gdp": 3.1038,
         "gov_effectiveness": 1.9686,
         "reg_quality": 1.6835,
-        "gdp_per_capita": 102513.3472,
+        "gdp_per_capita": 102567.2342,
         "manufacturing_gdp": 18.9254,
         "carbon_productivity": 22.8311,
         "carbon_policy_score": 95
@@ -339,11 +339,11 @@
       "metrics": {
         "co2_per_gdp": 0.1108,
         "renewable_share": 17.6,
-        "rd_gdp": 3.1539,
+        "rd_gdp": 3.1287,
         "gov_effectiveness": 1.4897,
         "reg_quality": 1.216,
-        "gdp_per_capita": 75406.6888,
-        "manufacturing_gdp": 17.6132,
+        "gdp_per_capita": 76387.253,
+        "manufacturing_gdp": 17.3806,
         "carbon_productivity": 9.0253,
         "carbon_policy_score": 92
       },
@@ -379,11 +379,11 @@
       "metrics": {
         "co2_per_gdp": 0.0731,
         "renewable_share": 16.2,
-        "rd_gdp": 2.1783,
+        "rd_gdp": 2.1752,
         "gov_effectiveness": 1.2114,
         "reg_quality": 0.9887,
-        "gdp_per_capita": 63975.3536,
-        "manufacturing_gdp": 9.4862,
+        "gdp_per_capita": 63974.4445,
+        "manufacturing_gdp": 9.4483,
         "carbon_productivity": 13.6799,
         "carbon_policy_score": 90
       },
@@ -419,11 +419,11 @@
       "metrics": {
         "co2_per_gdp": 0.079,
         "renewable_share": 12.2,
-        "rd_gdp": 2.6761,
+        "rd_gdp": 2.6363,
         "gov_effectiveness": 1.2331,
         "reg_quality": 1.4606,
-        "gdp_per_capita": 64606.4955,
-        "manufacturing_gdp": 7.6776,
+        "gdp_per_capita": 64693.1213,
+        "manufacturing_gdp": 7.6657,
         "carbon_productivity": 12.6582,
         "carbon_policy_score": 92
       },
@@ -459,11 +459,11 @@
       "metrics": {
         "co2_per_gdp": 0.0937,
         "renewable_share": 12.2,
-        "rd_gdp": 2.2672,
+        "rd_gdp": 2.3049,
         "gov_effectiveness": 1.7402,
         "reg_quality": 1.4373,
-        "gdp_per_capita": 87320.1477,
-        "manufacturing_gdp": 10.0817,
+        "gdp_per_capita": 86665.2663,
+        "manufacturing_gdp": 10.1581,
         "carbon_productivity": 10.6724,
         "carbon_policy_score": 90
       },
@@ -499,11 +499,11 @@
       "metrics": {
         "co2_per_gdp": 0.0508,
         "renewable_share": 12.7,
-        "rd_gdp": 1.5883,
+        "rd_gdp": 1.5436,
         "gov_effectiveness": 1.6306,
         "reg_quality": 1.6174,
-        "gdp_per_capita": 155089.4131,
-        "manufacturing_gdp": 33.9251,
+        "gdp_per_capita": 146527.7792,
+        "manufacturing_gdp": 35.966,
         "carbon_productivity": 19.685,
         "carbon_policy_score": 88
       },
@@ -539,11 +539,11 @@
       "metrics": {
         "co2_per_gdp": 0.093,
         "renewable_share": 19.0,
-        "rd_gdp": 1.4936,
+        "rd_gdp": 1.4942,
         "gov_effectiveness": 1.1302,
         "reg_quality": 0.4193,
-        "gdp_per_capita": 59867.6945,
-        "manufacturing_gdp": 10.5966,
+        "gdp_per_capita": 59964.2534,
+        "manufacturing_gdp": 10.5786,
         "carbon_productivity": 10.7527,
         "carbon_policy_score": 84
       },
@@ -579,11 +579,11 @@
       "metrics": {
         "co2_per_gdp": 0.0953,
         "renewable_share": 17.5,
-        "rd_gdp": 1.3794,
+        "rd_gdp": 1.372,
         "gov_effectiveness": 0.9246,
         "reg_quality": 0.598,
-        "gdp_per_capita": 62802.5108,
-        "manufacturing_gdp": 15.0016,
+        "gdp_per_capita": 62966.5349,
+        "manufacturing_gdp": 14.9555,
         "carbon_productivity": 10.4932,
         "carbon_policy_score": 80
       },
@@ -622,8 +622,8 @@
         "rd_gdp": 1.5553,
         "gov_effectiveness": 0.7963,
         "reg_quality": 0.7887,
-        "gdp_per_capita": 54262.404,
-        "manufacturing_gdp": 15.0457,
+        "gdp_per_capita": 54591.4477,
+        "manufacturing_gdp": 14.8541,
         "carbon_productivity": 5.9809,
         "carbon_policy_score": 74
       },
@@ -659,11 +659,11 @@
       "metrics": {
         "co2_per_gdp": 0.0991,
         "renewable_share": 36.0,
-        "rd_gdp": 3.2552,
+        "rd_gdp": 3.2238,
         "gov_effectiveness": 1.5436,
         "reg_quality": 1.0671,
-        "gdp_per_capita": 76777.5422,
-        "manufacturing_gdp": 15.2272,
+        "gdp_per_capita": 77596.7898,
+        "manufacturing_gdp": 15.069,
         "carbon_productivity": 10.0908,
         "carbon_policy_score": 88
       },
@@ -699,10 +699,10 @@
       "metrics": {
         "co2_per_gdp": 0.1154,
         "renewable_share": 11.7,
-        "rd_gdp": 3.2723,
+        "rd_gdp": 3.2416,
         "gov_effectiveness": 1.3177,
         "reg_quality": 1.2106,
-        "gdp_per_capita": 74675.6077,
+        "gdp_per_capita": 74815.8131,
         "manufacturing_gdp": 11.1712,
         "carbon_productivity": 8.6655,
         "carbon_policy_score": 82
@@ -739,11 +739,11 @@
       "metrics": {
         "co2_per_gdp": 0.0787,
         "renewable_share": 32.3,
-        "rd_gdp": 1.6949,
+        "rd_gdp": 1.6797,
         "gov_effectiveness": 1.0219,
         "reg_quality": 0.5608,
-        "gdp_per_capita": 53145.7317,
-        "manufacturing_gdp": 11.2963,
+        "gdp_per_capita": 50637.3894,
+        "manufacturing_gdp": 11.2314,
         "carbon_productivity": 12.7065,
         "carbon_policy_score": 87
       },
@@ -824,7 +824,7 @@
       "metrics": {
         "co2_per_gdp": 0.1652,
         "renewable_share": 8.8,
-        "rd_gdp": 3.4413,
+        "rd_gdp": 3.3065,
         "gov_effectiveness": 2.0412,
         "reg_quality": 1.2213,
         "gdp_per_capita": 55421.8798,
@@ -867,8 +867,8 @@
         "rd_gdp": 4.9435,
         "gov_effectiveness": 1.5029,
         "reg_quality": 1.0028,
-        "gdp_per_capita": 63124.9152,
-        "manufacturing_gdp": 27.4263,
+        "gdp_per_capita": 63440.9069,
+        "manufacturing_gdp": 27.7955,
         "carbon_productivity": 4.8473,
         "carbon_policy_score": 84
       },
@@ -904,7 +904,7 @@
       "metrics": {
         "co2_per_gdp": 0.0725,
         "renewable_share": 1.1,
-        "rd_gdp": 1.8082,
+        "rd_gdp": 1.7898,
         "gov_effectiveness": 2.0921,
         "reg_quality": 2.1128,
         "gdp_per_capita": 163353.9903,
@@ -944,11 +944,11 @@
       "metrics": {
         "co2_per_gdp": 0.2338,
         "renewable_share": 12.3,
-        "rd_gdp": 1.8578,
+        "rd_gdp": 1.8532,
         "gov_effectiveness": 1.7512,
         "reg_quality": 1.669,
-        "gdp_per_capita": 71934.4034,
-        "manufacturing_gdp": 5.3171,
+        "gdp_per_capita": 72198.4114,
+        "manufacturing_gdp": 5.2596,
         "carbon_productivity": 4.2772,
         "carbon_policy_score": 76
       },
@@ -984,7 +984,7 @@
       "metrics": {
         "co2_per_gdp": 0.1245,
         "renewable_share": 28.9,
-        "rd_gdp": 1.5485,
+        "rd_gdp": 1.5414,
         "gov_effectiveness": 1.8728,
         "reg_quality": 1.8537,
         "gdp_per_capita": 57350.3628,
@@ -1024,18 +1024,18 @@
       "metrics": {
         "co2_per_gdp": 0.2308,
         "renewable_share": 34.9,
-        "rd_gdp": 0.6456,
+        "rd_gdp": 0.817,
         "gov_effectiveness": 0.5021,
         "reg_quality": -0.1696,
-        "gdp_per_capita": 11747.916,
-        "manufacturing_gdp": 13.4711,
+        "gdp_per_capita": 11825.2493,
+        "manufacturing_gdp": 13.5234,
         "carbon_productivity": 4.3328,
         "carbon_policy_score": 56
       },
       "metric_years": {
         "co2_per_gdp": 2024,
         "renewable_share": 2021,
-        "rd_gdp": 2020,
+        "rd_gdp": 2022,
         "gov_effectiveness": 2025,
         "reg_quality": 2025,
         "gdp_per_capita": 2025,
@@ -1149,11 +1149,11 @@
       "metrics": {
         "co2_per_gdp": 0.18,
         "renewable_share": 10.9,
-        "rd_gdp": 3.4472,
+        "rd_gdp": 3.4359,
         "gov_effectiveness": 1.191,
         "reg_quality": 1.006,
         "gdp_per_capita": 90026.5163,
-        "manufacturing_gdp": 10.525,
+        "manufacturing_gdp": 9.8831,
         "carbon_productivity": 5.5556,
         "carbon_policy_score": 72
       },
@@ -1164,7 +1164,7 @@
         "gov_effectiveness": 2025,
         "reg_quality": 2025,
         "gdp_per_capita": 2025,
-        "manufacturing_gdp": 2021,
+        "manufacturing_gdp": 2024,
         "carbon_productivity": 2024,
         "carbon_policy_score": 2025
       }
@@ -1189,10 +1189,10 @@
       "metrics": {
         "co2_per_gdp": 0.2435,
         "renewable_share": 23.8,
-        "rd_gdp": 1.7908,
+        "rd_gdp": 1.7681,
         "gov_effectiveness": 1.7571,
         "reg_quality": 1.4406,
-        "gdp_per_capita": 66745.8249,
+        "gdp_per_capita": 66782.7016,
         "manufacturing_gdp": 9.3245,
         "carbon_productivity": 4.1068,
         "carbon_policy_score": 89
@@ -1269,11 +1269,11 @@
       "metrics": {
         "co2_per_gdp": 0.1656,
         "renewable_share": 13.0,
-        "rd_gdp": 0.2537,
+        "rd_gdp": 0.2568,
         "gov_effectiveness": -0.1807,
         "reg_quality": -0.2337,
-        "gdp_per_capita": 25868.4788,
-        "manufacturing_gdp": 19.9757,
+        "gdp_per_capita": 25902.328,
+        "manufacturing_gdp": 19.9926,
         "carbon_productivity": 6.0386,
         "carbon_policy_score": 64
       },
@@ -1309,7 +1309,7 @@
       "metrics": {
         "co2_per_gdp": 0.1301,
         "renewable_share": 24.2,
-        "rd_gdp": 0.3921,
+        "rd_gdp": 0.3922,
         "gov_effectiveness": 1.0425,
         "reg_quality": 0.6359,
         "gdp_per_capita": 37774.0879,
@@ -1349,7 +1349,7 @@
       "metrics": {
         "co2_per_gdp": 0.0799,
         "renewable_share": 57.8,
-        "rd_gdp": 0.702,
+        "rd_gdp": 0.6912,
         "gov_effectiveness": 0.8625,
         "reg_quality": 0.5522,
         "gdp_per_capita": 38314.8861,
@@ -1392,8 +1392,8 @@
         "rd_gdp": 0.2894,
         "gov_effectiveness": -0.0935,
         "reg_quality": -0.1974,
-        "gdp_per_capita": 22640.4225,
-        "manufacturing_gdp": 9.8953,
+        "gdp_per_capita": 22624.8521,
+        "manufacturing_gdp": 9.9047,
         "carbon_productivity": 10.2775,
         "carbon_policy_score": 72
       },
@@ -1429,11 +1429,11 @@
       "metrics": {
         "co2_per_gdp": 0.5057,
         "renewable_share": 9.7,
-        "rd_gdp": 0.6148,
+        "rd_gdp": 0.6138,
         "gov_effectiveness": -0.023,
         "reg_quality": -0.0682,
-        "gdp_per_capita": 15905.6794,
-        "manufacturing_gdp": 12.2545,
+        "gdp_per_capita": 16539.5631,
+        "manufacturing_gdp": 11.4448,
         "carbon_productivity": 1.9775,
         "carbon_policy_score": 66
       },
@@ -1472,8 +1472,8 @@
         "rd_gdp": null,
         "gov_effectiveness": 0.1765,
         "reg_quality": -0.0179,
-        "gdp_per_capita": 11111.708,
-        "manufacturing_gdp": 14.9319,
+        "gdp_per_capita": 11215.3252,
+        "manufacturing_gdp": 14.412,
         "carbon_productivity": 5.0582,
         "carbon_policy_score": 58
       },
@@ -1509,11 +1509,11 @@
       "metrics": {
         "co2_per_gdp": 0.2619,
         "renewable_share": 1.0,
-        "rd_gdp": 1.4947,
+        "rd_gdp": 1.469,
         "gov_effectiveness": 1.1286,
         "reg_quality": 1.1743,
-        "gdp_per_capita": 79343.7793,
-        "manufacturing_gdp": 9.3737,
+        "gdp_per_capita": 84729.8922,
+        "manufacturing_gdp": 9.2284,
         "carbon_productivity": 3.8183,
         "carbon_policy_score": 60
       },
@@ -1523,8 +1523,8 @@
         "rd_gdp": 2021,
         "gov_effectiveness": 2025,
         "reg_quality": 2025,
-        "gdp_per_capita": 2024,
-        "manufacturing_gdp": 2024,
+        "gdp_per_capita": 2025,
+        "manufacturing_gdp": 2025,
         "carbon_productivity": 2024,
         "carbon_policy_score": 2025
       }
@@ -1549,11 +1549,11 @@
       "metrics": {
         "co2_per_gdp": 0.1488,
         "renewable_share": 12.0,
-        "rd_gdp": 1.4222,
+        "rd_gdp": 1.3936,
         "gov_effectiveness": 0.0289,
         "reg_quality": -0.1719,
-        "gdp_per_capita": 45288.475,
-        "manufacturing_gdp": 16.8425,
+        "gdp_per_capita": 45446.2984,
+        "manufacturing_gdp": 15.5822,
         "carbon_productivity": 6.7204,
         "carbon_policy_score": 54
       },
@@ -1564,7 +1564,7 @@
         "gov_effectiveness": 2025,
         "reg_quality": 2025,
         "gdp_per_capita": 2025,
-        "manufacturing_gdp": 2024,
+        "manufacturing_gdp": 2025,
         "carbon_productivity": 2024,
         "carbon_policy_score": 2025
       }
