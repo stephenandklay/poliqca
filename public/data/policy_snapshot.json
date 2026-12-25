@@ -3,7 +3,7 @@
   "dataset_id": "global_green_transition_2026",
   "title_zh": "全球 36 国绿色低碳转型政策组态数据集",
   "title_en": "Global 36-Country Green Transition Policy QCA Dataset",
-  "generated_at_utc": "2026-12-24T03:07:10Z",
+  "generated_at_utc": "2026-12-25T02:57:16Z",
   "date_window": "2018:2025",
   "cleaning_method": "MRV (Most Recent non-null Value within 2018-2025; no synthetic imputation)",
   "sources": [
@@ -20,14 +20,14 @@
       "note": "Data360 WDI series WB_WDI_EN_GHG_CO2_RT_GDP_PP_KD (Carbon intensity of GDP, kg CO2e per 2021 PPP $) — the current official WDI series replacing legacy code EN.ATM.CO2E.PP.GD.KD."
     },
     "renewable_share": {
-      "endpoint": "World Bank Data360 API",
-      "code": "WB_WDI_EG_FEC_RNEW_ZS",
-      "legacy_code": "EG.FEC.RNEW.ZS"
+      "endpoint": "World Bank v2 API",
+      "code": "EG.FEC.RNEW.ZS",
+      "source": null
     },
     "rd_gdp": {
-      "endpoint": "World Bank Data360 API",
-      "code": "WB_WDI_GB_XPD_RSDV_GD_ZS",
-      "legacy_code": "GB.XPD.RSDV.GD.ZS"
+      "endpoint": "World Bank v2 API",
+      "code": "GB.XPD.RSDV.GD.ZS",
+      "source": null
     },
     "gov_effectiveness": {
       "endpoint": "World Bank Data360 API",
@@ -40,14 +40,14 @@
       "legacy_code": "RQ.EST"
     },
     "gdp_per_capita": {
-      "endpoint": "World Bank Data360 API",
-      "code": "WB_WDI_NY_GDP_PCAP_PP_CD",
-      "legacy_code": "NY.GDP.PCAP.PP.CD"
+      "endpoint": "World Bank v2 API",
+      "code": "NY.GDP.PCAP.PP.CD",
+      "source": null
     },
     "manufacturing_gdp": {
-      "endpoint": "World Bank Data360 API",
-      "code": "WB_WDI_NV_IND_MANF_ZS",
-      "legacy_code": "NV.IND.MANF.ZS"
+      "endpoint": "World Bank v2 API",
+      "code": "NV.IND.MANF.ZS",
+      "source": null
     }
   },
   "variables": [
