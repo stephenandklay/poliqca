@@ -3,7 +3,7 @@
   "dataset_id": "global_green_transition_2026",
   "title_zh": "全球 36 国绿色低碳转型政策组态数据集",
   "title_en": "Global 36-Country Green Transition Policy QCA Dataset",
-  "generated_at_utc": "2026-12-25T02:57:16Z",
+  "generated_at_utc": "2026-12-26T02:50:53Z",
   "date_window": "2018:2025",
   "cleaning_method": "MRV (Most Recent non-null Value within 2018-2025; no synthetic imputation)",
   "sources": [
